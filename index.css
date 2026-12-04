@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #14532d;
+    color: #0f172a;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes spider-idle {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.03);
+  }
+}
+
+@keyframes spider-celebrate {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1.08);
+  }
+  25% {
+    transform: translateY(-6px) rotate(-8deg) scale(1.14);
+  }
+  75% {
+    transform: translateY(-6px) rotate(8deg) scale(1.14);
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.16) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.animate-spider-idle {
+  animation: spider-idle 2.2s ease-in-out infinite;
+}
+
+.animate-spider-celebrate {
+  animation: spider-celebrate 0.9s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spider-idle,
+  .animate-spider-celebrate,
+  .animate-star-twinkle {
+    animation: none;
+  }
+}
